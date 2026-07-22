@@ -1,0 +1,44 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import { campaignConfig } from "src/config/campaign";
+import { isDemoMode } from "src/config/validate";
+---
+
+<Layout noindex={isDemoMode()}>
+  <section class="section-padding pt-32">
+    <div class="section-container">
+      <div class="mx-auto max-w-2xl text-center">
+        <!-- Icon -->
+        <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-500/10 text-green-400">
+          <svg class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <h1 class="text-heading-1 text-warm-50">
+          {isDemoMode()
+            ? "[DEMO] Obrigado pelo interesse!"
+            : "Recebemos sua solicitação!"}
+        </h1>
+
+        <p class="mt-6 text-body-lg text-graphite-300">
+          {isDemoMode()
+            ? "Modo demonstrativo — nenhum dado foi enviado. Esta é a página de confirmação que o lead veria após enviar o formulário."
+            : `Entraremos em contato em até 24 horas úteis para dar início ao diagnóstico da sua operação comercial.`}
+        </p>
+
+        {isDemoMode() && (
+          <div class="mt-6 rounded-lg border border-violet-700/50 bg-violet-950/30 px-4 py-3 text-sm text-violet-200">
+            🧪 Página demonstrativa — conteúdo fictício.
+          </div>
+        )}
+
+        <div class="mt-10">
+          <a href="/" class="btn-primary">
+            Voltar para o início
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

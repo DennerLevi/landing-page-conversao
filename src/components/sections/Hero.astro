@@ -1,0 +1,57 @@
+---
+import { campaignConfig } from "src/config/campaign";
+import { getPrimaryCtaHref } from "src/lib/urls";
+---
+
+<section id="hero" class="relative overflow-hidden pt-28 pb-section lg:pt-36 lg:pb-section-lg">
+  <!-- Background gradient -->
+  <div class="absolute inset-0 bg-gradient-to-b from-violet-950/30 via-transparent to-graphite-950" aria-hidden="true" />
+  <div class="absolute top-0 right-0 -z-10 h-[600px] w-[600px] translate-x-1/3 -translate-y-1/4 rounded-full bg-violet-600/10 blur-[120px]" aria-hidden="true" />
+  <div class="absolute bottom-0 left-0 -z-10 h-[400px] w-[400px] -translate-x-1/4 translate-y-1/4 rounded-full bg-coral-500/10 blur-[100px]" aria-hidden="true" />
+
+  <div class="section-container relative">
+    <div class="mx-auto max-w-4xl text-center">
+      <!-- Badge -->
+      <div class="mb-6 inline-flex items-center gap-1.5 rounded-full border border-violet-700/50 bg-violet-950/40 px-4 py-1.5 text-sm text-violet-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-violet-400 animate-pulse" aria-hidden="true" />
+        {campaignConfig.targetAudience}
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-display md:text-display-xl font-extrabold tracking-tight text-warm-50">
+        <span class="gradient-text">{campaignConfig.mainBenefit}</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mx-auto mt-6 max-w-2xl text-body-lg text-graphite-300">
+        {campaignConfig.heroSubtitle}
+      </p>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+        <a href={getPrimaryCtaHref()} class="btn-primary text-lg !px-8 !py-4">
+          {campaignConfig.ctaPrimaryText}
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a href={campaignConfig.ctaSecondaryHref} class="btn-secondary text-lg !px-8 !py-4">
+          {campaignConfig.ctaSecondaryText}
+        </a>
+      </div>
+
+      <!-- Trust bar -->
+      <div class="mt-16 flex flex-col items-center gap-3">
+        <p class="text-xs font-medium uppercase tracking-widest text-graphite-500">
+          Empresas que confiam
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-8 opacity-50">
+          <span class="text-lg font-bold text-graphite-400">TechBrasil</span>
+          <span class="text-lg font-bold text-graphite-400">Grupo Nova</span>
+          <span class="text-lg font-bold text-graphite-400">DataFlow</span>
+          <span class="text-lg font-bold text-graphite-400">Nexus</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

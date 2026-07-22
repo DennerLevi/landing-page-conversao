@@ -1,0 +1,36 @@
+{
+  "name": "landing-page-conversao",
+  "version": "1.0.0",
+  "description": "Template de Landing Page de Alta Conversão — Astro + Tailwind + TypeScript",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "lint": "eslint src --ext .ts,.astro",
+    "type-check": "tsc --noEmit",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^4.16.0",
+    "tailwindcss": "^3.4.0",
+    "@astrojs/tailwind": "^5.1.0",
+    "@astrojs/react": "^3.6.0",
+    "@astrojs/check": "^0.9.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "typescript": "^5.6.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "^9.0.0",
+    "@eslint/js": "^9.0.0",
+    "prettier": "^3.3.0",
+    "prettier-plugin-astro": "^0.14.0",
+    "sharp": "^0.33.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

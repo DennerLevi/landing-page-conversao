@@ -1,0 +1,71 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import { campaignConfig } from "src/config/campaign";
+import { validateProductionConfig } from "src/config/validate";
+import Hero from "src/components/sections/Hero.astro";
+import Problem from "src/components/sections/Problem.astro";
+import Solution from "src/components/sections/Solution.astro";
+import Benefits from "src/components/sections/Benefits.astro";
+import Process from "src/components/sections/Process.astro";
+import Deliverables from "src/components/sections/Deliverables.astro";
+import Proof from "src/components/sections/Proof.astro";
+import Offer from "src/components/sections/Offer.astro";
+import Faq from "src/components/sections/Faq.astro";
+import CtaFinal from "src/components/sections/CtaFinal.astro";
+import LeadForm from "src/components/forms/LeadForm";
+
+// Validação de produção no build
+if (import.meta.env.PROD) {
+  validateProductionConfig();
+}
+
+// Mapeamento de seções para componentes
+const sectionComponents: Record<string, any> = {
+  hero: Hero,
+  problem: Problem,
+  solution: Solution,
+  benefits: Benefits,
+  process: Process,
+  deliverables: Deliverables,
+  proof: Proof,
+  offer: Offer,
+  faq: Faq,
+  "cta-final": CtaFinal,
+};
+
+const activeSections = campaignConfig.sections;
+---
+
+<Layout>
+  {
+    activeSections.map((sectionId) => {
+      const Component = sectionComponents[sectionId];
+      return Component ? <Component /> : null;
+    })
+  }
+
+  <!-- Form Section (sempre após as seções) -->
+  <section id="form-section" class="section-padding section-divider">
+    <div class="section-container">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="text-heading-2 text-warm-50">
+          Solicite seu diagnóstico gratuito
+        </h2>
+        <p class="mt-4 text-body-lg text-graphite-300">
+          Preencha o formulário abaixo e nossa equipe analisará sua operação comercial.
+        </p>
+      </div>
+
+      <div class="mt-10">
+        <LeadForm client:load />
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile CTA fixo -->
+  <div class="btn-mobile-cta">
+    <a href={campaignConfig.ctaPrimaryHref} class="btn-primary w-full text-center">
+      {campaignConfig.ctaPrimaryText}
+    </a>
+  </div>
+</Layout>

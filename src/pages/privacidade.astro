@@ -1,0 +1,54 @@
+---
+import Layout from "src/layouts/Layout.astro";
+import { siteConfig } from "src/config/site";
+---
+
+<Layout title="Política de Privacidade — FluxoPro" description="Política de privacidade da FluxoPro" noindex>
+  <section class="section-padding pt-32">
+    <div class="section-container">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="text-heading-1 text-warm-50">Política de Privacidade</h1>
+        <p class="mt-2 text-sm text-graphite-400">
+          Última atualização: {siteConfig.privacyPolicy.updatedAt}
+        </p>
+
+        <div class="mt-10 space-y-6 text-graphite-300 leading-relaxed">
+          <section>
+            <h2 class="text-heading-3 text-warm-50 mb-3">1. Coleta de dados</h2>
+            <p>
+              Coletamos apenas os dados fornecidos voluntariamente por você através do formulário de contato: nome, e-mail, telefone, empresa e principal desafio. Não coletamos dados sensíveis ou de navegação além dos parâmetros UTM padrão.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-heading-3 text-warm-50 mb-3">2. Uso dos dados</h2>
+            <p>
+              Seus dados são utilizados exclusivamente para entrar em contato sobre sua solicitação de diagnóstico comercial. Não compartilhamos seus dados com terceiros sem seu consentimento explícito.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-heading-3 text-warm-50 mb-3">3. Armazenamento</h2>
+            <p>
+              Seus dados são armazenados de forma segura e mantidos apenas pelo tempo necessário para atender sua solicitação. Você pode solicitar a exclusão dos seus dados a qualquer momento através do nosso e-mail de contato.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-heading-3 text-warm-50 mb-3">4. Seus direitos</h2>
+            <p>
+              Você tem direito a acessar, corrigir ou excluir seus dados pessoais armazenados conosco. Para exercer esses direitos, entre em contato pelo e-mail {siteConfig.contact.email ?? "disponível no site"}.
+            </p>
+          </section>
+
+          <section>
+            <h2 class="text-heading-3 text-warm-50 mb-3">5. Modo demonstrativo</h2>
+            <p>
+              Em modo demonstrativo, nenhum dado pessoal é coletado, armazenado ou processado. O formulário simula o fluxo de envio sem transmitir informações.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

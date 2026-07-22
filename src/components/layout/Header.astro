@@ -1,0 +1,36 @@
+---
+import { siteConfig } from "src/config/site";
+import { campaignConfig } from "src/config/campaign";
+---
+
+<header class="fixed top-0 left-0 right-0 z-40 border-b border-graphite-800/50 bg-graphite-950/80 backdrop-blur-lg">
+  <div class="section-container flex h-16 items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 text-lg font-bold text-warm-50 hover:text-violet-300 transition-colors">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="28" height="28" rx="6" fill="url(#logo-gradient)" />
+        <path d="M8 18L12 10L16 16L20 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="logo-gradient" x1="0" y1="0" x2="28" y2="28">
+            <stop stop-color="#7c3aed"/>
+            <stop offset="1" stop-color="#ff3b3b"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      {siteConfig.brandName}
+    </a>
+
+    <!-- Navigation -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+      <a href="#problema" class="nav-link">Problema</a>
+      <a href="#solucao" class="nav-link">Solução</a>
+      <a href="#beneficios" class="nav-link">Benefícios</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+    </nav>
+
+    <!-- CTA Header -->
+    <a href={campaignConfig.ctaPrimaryHref} class="btn-primary hidden sm:inline-flex text-sm !px-5 !py-2.5">
+      {campaignConfig.ctaPrimaryText}
+    </a>
+  </div>
+</header>

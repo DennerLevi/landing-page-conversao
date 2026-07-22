@@ -1,0 +1,54 @@
+---
+import { campaignConfig } from "src/config/campaign";
+
+const { offer, guarantee } = campaignConfig;
+---
+
+<section id="oferta" class="section-padding section-divider">
+  <div class="section-container">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="text-heading-2 text-warm-50">
+        {offer?.name ?? "Oferta"}
+      </h2>
+
+      <p class="mt-4 text-body-lg text-graphite-300">
+        {offer?.description}
+      </p>
+
+      {offer?.price && (
+        <div class="mt-8">
+          <p class="text-sm text-graphite-400">Investimento</p>
+          {offer.originalPrice && (
+            <p class="text-lg text-graphite-500 line-through">de {offer.originalPrice}</p>
+          )}
+          <p class="mt-1 text-display font-extrabold text-warm-50">
+            {offer.price}
+          </p>
+        </div>
+      )}
+
+      {offer?.bonus && (
+        <div class="mt-6 inline-flex items-center gap-2 rounded-lg border border-violet-700/50 bg-violet-950/30 px-6 py-3">
+          <span class="text-violet-400">🎁</span>
+          <span class="text-sm text-violet-200">{offer.bonus}</span>
+        </div>
+      )}
+
+      {guarantee && (
+        <div class="mt-8 rounded-xl border border-graphite-700 bg-graphite-900 p-6 text-center">
+          <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10 text-green-400">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <p class="text-sm font-medium text-warm-50">
+            {guarantee.days} dias de garantia
+          </p>
+          <p class="mt-1 text-sm text-graphite-400">
+            {guarantee.text}
+          </p>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

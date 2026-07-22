@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== TOKENS WHITE-LABEL ===== */
+:root {
+  --color-brand: theme("colors.violet.600");
+  --color-brand-hover: theme("colors.violet.700");
+  --color-brand-light: theme("colors.violet.100");
+  --color-accent: theme("colors.coral.500");
+  --color-accent-hover: theme("colors.coral.600");
+  --color-bg: theme("colors.graphite.950");
+  --color-bg-alt: theme("colors.graphite.900");
+  --color-bg-card: theme("colors.graphite.800");
+  --color-text: theme("colors.warm.50");
+  --color-text-muted: theme("colors.graphite.300");
+  --color-text-dim: theme("colors.graphite.400");
+  --color-border: theme("colors.graphite.700");
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 48px rgba(0, 0, 0, 0.4);
+  --transition-fast: 150ms ease;
+  --transition: 250ms ease;
+}
+
+/* ===== BASE ===== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-graphite-950 text-warm-50 font-body antialiased;
+  }
+
+  ::selection {
+    background-color: theme("colors.violet.600");
+    color: theme("colors.white");
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-violet-400;
+  }
+}
+
+/* ===== SKIP LINK ===== */
+.skip-link {
+  @apply absolute -top-full left-4 z-50 rounded-b-md bg-violet-600 px-4 py-2 text-white 
+         font-medium shadow-lg transition-all focus:top-0;
+}
+
+/* ===== SECTION ===== */
+@layer components {
+  .section-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-section lg:py-section-lg;
+  }
+
+  .section-divider {
+    @apply border-t border-graphite-800;
+  }
+}
+
+/* ===== CTA ===== */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-violet-600 
+           px-6 py-3.5 text-base font-semibold text-white shadow-lg 
+           transition-all duration-200 
+           hover:bg-violet-500 hover:shadow-xl hover:-translate-y-0.5
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400
+           active:translate-y-0 active:shadow-md
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border-2 
+           border-graphite-600 bg-transparent px-6 py-3.5 text-base font-semibold 
+           text-warm-50 transition-all duration-200
+           hover:border-violet-500 hover:text-violet-300 hover:bg-violet-950/30
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg 
+           bg-[#25D366] px-6 py-3.5 text-base font-semibold text-white shadow-lg
+           transition-all duration-200
+           hover:bg-[#22c35e] hover:shadow-xl hover:-translate-y-0.5
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-mobile-cta {
+    @apply fixed bottom-0 left-0 right-0 z-40 border-t border-graphite-700 
+           bg-graphite-950/95 backdrop-blur-md p-3 md:hidden;
+  }
+}
+
+/* ===== CARDS ===== */
+@layer components {
+  .card {
+    @apply rounded-xl border border-graphite-700 bg-graphite-900 p-6 
+           shadow-xl shadow-black/20 transition-all duration-200;
+  }
+
+  .card:hover {
+    @apply border-graphite-600 shadow-2xl shadow-black/30;
+  }
+
+  .card-highlight {
+    @apply card border-violet-700/50 bg-violet-950/20;
+  }
+
+  .card-highlight:hover {
+    @apply border-violet-600/60;
+  }
+}
+
+/* ===== FORM ===== */
+@layer components {
+  .form-input {
+    @apply w-full rounded-lg border border-graphite-600 bg-graphite-900 px-4 py-3 
+           text-warm-50 placeholder:text-graphite-400 transition-all duration-200
+           focus:border-violet-500 focus:ring-2 focus:ring-violet-600/20 focus:outline-none;
+  }
+
+  .form-input-error {
+    @apply form-input border-coral-500 focus:border-coral-400 focus:ring-coral-600/20;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-warm-100 mb-1.5;
+  }
+
+  .form-error {
+    @apply mt-1 text-sm text-coral-400;
+  }
+}
+
+/* ===== NAVIGATION ===== */
+@layer components {
+  .nav-link {
+    @apply text-sm font-medium text-graphite-300 transition-colors duration-200
+           hover:text-violet-300 focus-visible:text-violet-300;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@layer utilities {
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== GRADIENT TEXT ===== */
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-400 via-coral-400 to-violet-300 
+           bg-clip-text text-transparent;
+  }
+}
+
+/* ===== HONEYPOT ===== */
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}

@@ -1,0 +1,112 @@
+---
+import { siteConfig } from "src/config/site";
+import { campaignConfig } from "src/config/campaign";
+import { isDemoMode } from "src/config/validate";
+import "src/styles/theme.css";
+import SkipLink from "src/components/ui/SkipLink.astro";
+import DemoBanner from "src/components/ui/DemoBanner.astro";
+import Header from "src/components/layout/Header.astro";
+import Footer from "src/components/layout/Footer.astro";
+
+const isDemo = isDemoMode();
+const canonical = siteConfig.canonicalUrl;
+const title = isDemo
+  ? `[DEMO] ${campaignConfig.campaignName}`
+  : campaignConfig.campaignName;
+const description = campaignConfig.valueProposition;
+const ogImage = `${canonical}/og-image.png`;
+
+export interface Props {
+  title?: string;
+  description?: string;
+  /** Aplica noindex na página */
+  noindex?: boolean;
+}
+
+const { title: pageTitle, description: pageDescription, noindex } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+
+    <title>{pageTitle || title}</title>
+    <meta name="description" content={pageDescription || description} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle || title} />
+    <meta property="og:description" content={pageDescription || description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="pt_BR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle || title} />
+    <meta name="twitter:description" content={pageDescription || description} />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonical} />
+
+    <!-- Noindex para demo -->
+    {noindex || isDemo ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : null}
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href={siteConfig.favicon} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: pageTitle || title,
+      description: pageDescription || description,
+      url: canonical,
+      isPartOf: {
+        "@type": "WebSite",
+        name: siteConfig.brandName,
+        url: siteConfig.canonicalUrl,
+      },
+    })} />
+  </head>
+  <body class="flex min-h-screen flex-col bg-graphite-950 text-warm-50">
+    <SkipLink />
+
+    {isDemo && <DemoBanner />}
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    {
+      siteConfig.mode === "production" &&
+      siteConfig.providers?.analytics &&
+      siteConfig.providers.analytics.length > 0 && (
+        <script>
+          // Analytics providers serão carregados conforme config
+          const providers = JSON.parse('{JSON.stringify(siteConfig.providers.analytics)}');
+          if (providers.some((p) => p.provider === "gtm")) {
+            // GTM será carregado aqui quando configurado
+          }
+        </script>
+      )
+    }
+  </body>
+</html>

@@ -1,0 +1,56 @@
+---
+import { siteConfig } from "src/config/site";
+---
+
+<footer class="border-t border-graphite-800 bg-graphite-950">
+  <div class="section-container py-12">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <!-- Brand -->
+      <div>
+        <span class="text-lg font-bold text-warm-50">{siteConfig.brandName}</span>
+        <p class="mt-2 text-sm text-graphite-400">
+          {siteConfig.tagline}
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-graphite-300 mb-3">Contato</h3>
+        <ul class="space-y-2 text-sm text-graphite-400">
+          {siteConfig.contact.email && (
+            <li>
+              <a href={`mailto:${siteConfig.contact.email}`} class="hover:text-violet-300 transition-colors">
+                {siteConfig.contact.email}
+              </a>
+            </li>
+          )}
+          {siteConfig.contact.whatsapp && (
+            <li>
+              <a href={`https://wa.me/${siteConfig.contact.whatsapp}`} class="hover:text-violet-300 transition-colors" target="_blank" rel="noopener">
+                WhatsApp
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-graphite-300 mb-3">Legal</h3>
+        <ul class="space-y-2 text-sm text-graphite-400">
+          <li>
+            <a href="/privacidade" class="hover:text-violet-300 transition-colors">
+              Política de Privacidade
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-graphite-800 pt-6 text-center text-xs text-graphite-500">
+      &copy; {new Date().getFullYear()} {siteConfig.brandName}. Todos os direitos reservados.
+      <br class="sm:hidden" />
+      Landing page demonstrativa — conteúdo fictício.
+    </div>
+  </div>
+</footer>

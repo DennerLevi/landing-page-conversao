@@ -1,0 +1,41 @@
+---
+import { campaignConfig } from "src/config/campaign";
+import { getPrimaryCtaHref } from "src/lib/urls";
+---
+
+<section id="cta-final" class="section-padding section-divider">
+  <div class="section-container">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-700 via-violet-800 to-graphite-900 px-6 py-16 text-center sm:px-12">
+      <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-violet-500/20 blur-[80px]" />
+        <div class="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-coral-500/10 blur-[80px]" />
+      </div>
+
+      <div class="relative">
+        <h2 class="text-heading-2 text-white">
+          Pronto para descobrir o gargalo da sua operação?
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-body-lg text-violet-100">
+          Preencha o formulário abaixo e receba seu diagnóstico personalizado em até 5 dias.
+        </p>
+
+        <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <a href={getPrimaryCtaHref()} class="btn-primary text-lg !px-10 !py-4 !bg-white !text-violet-900 hover:!bg-violet-50">
+            {campaignConfig.ctaPrimaryText}
+          </a>
+          {campaignConfig.goal === "whatsapp" && (
+            <a href={getPrimaryCtaHref()} class="btn-whatsapp text-lg !px-10 !py-4">
+              Fale conosco no WhatsApp
+            </a>
+          )}
+        </div>
+
+        {campaignConfig.isDemoContent && (
+          <p class="mt-6 text-sm text-violet-300">
+            🔒 Modo demonstrativo — dados não são coletados.
+          </p>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
